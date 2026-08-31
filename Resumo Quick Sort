@@ -1,0 +1,74 @@
+Resumo Acadêmico: Algoritmo de Ordenação Quick Sort
+O Quick Sort é um dos algoritmos de ordenação mais eficientes e utilizados na ciência da computação. Desenvolvido por Sir Tony Hoare em 1959 e publicado em 1961, o algoritmo baseia-se no paradigma de projeto de algoritmos conhecido como Dividir e Conquistar (Divide and Conquer). Suas principais características incluem a ordenação in-place (com baixo consumo adicional de memória) e excelente tempo médio de execução.
+1. Princípio de Funcionamento
+O funcionamento do Quick Sort é estruturado em três etapas fundamentais:
+Divisão: Seleciona-se um elemento do vetor denominado pivô. O vetor é rearranjado (particionado) de tal forma que todos os elementos menores ou iguais ao pivô fiquem à sua esquerda, e todos os elementos maiores fiquem à sua direita. Ao final desse processo, o pivô encontra-se em sua posição correta e definitiva no vetor ordenado.
+Conquista: Aplica-se recursivamente o mesmo algoritmo às sub-listas de elementos à esquerda e à direita do pivô.
+Combinação: Como a ordenação ocorre diretamente no vetor original (in-place), nenhuma etapa explícita de junção é necessária, diferentemente de algoritmos como o Merge Sort.
+2. Métodos de Particionamento e Escolha do Pivô
+O desempenho do Quick Sort depende criticamente da escolha do pivô e do método de particionamento adotado:
+Esquemas de Particionamento
+Particionamento de Lomuto: Escolhe geralmente o último elemento como pivô. Mantém um índice auxiliar que avança conforme encontra elementos menores que o pivô. É simples de implementar, mas realiza mais trocas que o esquema de Hoare.
+Particionamento de Hoare: Utiliza dois ponteiros que iniciam nas extremidades e caminham em direção ao centro até encontrarem elementos fora de ordem. Realiza significativamente menos trocas e é mais eficiente na prática.
+Estratégias para Seleção do Pivô
+Pivô Fixo (Primeiro ou Último): Simples, porém vulnerável a vetores já ordenados ou inversamente ordenados, levando ao pior caso O(n²).
+Pivô Aleatório (Randomized Quick Sort): Seleciona aleatoriamente um elemento como pivô. Garante probabilisticamente que o pior caso seja extremamente raro.
+Mediana de Três: Seleciona o primeiro, o elemento central e o último elemento, escolhendo a mediana entre eles como pivô. Reduz drasticamente as chances de divisões desbalanceadas.
+3. Análise de Complexidade
+Abaixo encontra-se o resumo das complexidades de tempo e espaço do algoritmo:
+Cenário
+Complexidade de Tempo
+Descrição / Causa
+ 
+Melhor Caso
+O(n log n)
+O pivô sempre divide o vetor em duas metades perfeitamente iguais.
+Caso Médio
+O(n log n)
+Divisões razoavelmente equilibradas ocorrem na maioria das permutações.
+Pior Caso
+O(n²)
+O pivô escolhido é sempre o maior ou menor elemento (ex.: vetor ordenado com pivô fixo no extremo).
+Espaço Auxiliar
+O(log n) a O(n)
+Devido à pilha de chamadas recursivas (O(log n) em média, O(n) no pior caso).
+
+4. Implementação em Algoritmo (Pseudocódigo)
+Abaixo apresenta-se a estrutura clássica do Quick Sort utilizando o esquema de particionamento de Lomuto:
+// Função Principal
+procedimento quickSort(A, inicio, fim)
+    se inicio < fim então
+        pivô_indice := particionar(A, inicio, fim)
+        quickSort(A, inicio, pivô_indice - 1)
+        quickSort(A, pivô_indice + 1, fim)
+    fim se
+fim procedimento
+
+// Função de Particionamento (Lomuto)
+função particionar(A, inicio, fim)
+    pivô := A[fim]
+    i := inicio - 1
+    para j de inicio até fim - 1 faça
+        se A[j] <= pivô então
+            i := i + 1
+            trocar A[i] com A[j]
+        fim se
+    fim para
+    trocar A[i + 1] com A[fim]
+    retornar i + 1
+fim função
+
+
+5. Vantagens e Desvantagens
+Vantagens
+Desvantagens
+ 
+Altíssima eficiência na prática devido a fatores constantes pequenos e excelente localidade de referência para cache.
+Ordenação in-place, exigindo pouca memória extra em comparação com algoritmos como Merge Sort.
+Fácil de adaptar para ser executado de forma paralela.
+Não é um algoritmo estável (pode alterar a ordem relativa de elementos de mesmo valor).
+Desempenho degrada para O(n²) no pior caso se a estratégia de seleção do pivô for inadequada.
+Sensível a imperfeições na implementação recursiva que podem causar estouro de pilha (stack overflow).
+
+6. Considerações Finais e Aplicações Práticas
+O Quick Sort continua sendo a escolha padrão para bibliotecas de linguagens de programação e sistemas operacionais. Na prática, versões híbridas como o Introsort (que combina Quick Sort, Heap Sort e Insertion Sort) são utilizadas na biblioteca padrão do C++ (std::sort) para garantir desempenho O(n log n) em todas as circunstâncias, aproveitando a alta velocidade do Quick Sort no caso médio.

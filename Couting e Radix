@@ -1,0 +1,44 @@
+Radix sort (LSD) usa Couting(sort)
+
+Couting:
+#include <vector>
+#include <cctype>
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    string s = "TheQuickBrownFoxJumpsTheSleazyDog";
+
+    vector<int> count(26, 0);
+
+    for (char c : s) {
+        c = tolower(c);
+        if (c >= 'a' && c <= 'z') {
+            count[c - 'a'] += 1;
+        }
+    }
+
+    string t = "";
+
+    for (int i = 0; i < 26; i++) {
+        int j = count[i];
+        while (j--) {
+            t.push_back(i + 'a');
+        }
+    }
+
+    cout << "Original: " << s << endl;
+    cout << "Sorted:   " << t << endl;
+
+    return 0;
+}
+
+
+
+
+Radix LSD:
+
+Ordena pelo digito menos significativo, e vai seguindo a sequencia de dígitos
+
